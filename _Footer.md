@@ -1,4 +1,6 @@
 
 ***
-I am footer...
+
+                                                           <center> I am footer </center>
+
 ***
