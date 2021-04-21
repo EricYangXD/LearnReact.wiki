@@ -56,18 +56,18 @@
 
 -  scroll={{x: 1200,y: 500,scrollToFirstRowOnChange: true,}}：设置表格滚动；
 -  pagination：分页：
-'''js
-`{`
-      `size: 'small',`
-      `total: data.total,`
-      `showQuickJumper: true,`
-      `defaultCurrent: 1,`
-      `current: state.pageNow,`
-      `pageSize: 50,`
-      `showTotal: total => `每页50条 共${total}条`,`
-      `onChange: page => onPageSizeChange(page),`
-`};`
-'''
+
+`{
+      size: 'small',
+      total: data.total,
+      showQuickJumper: true,
+      defaultCurrent: 1,
+      current: state.pageNow,
+      pageSize: 50,
+      showTotal: total => '每页50条 共${total}条',
+      onChange: page => onPageSizeChange(page),
+};`
+
 -  locale：{{emptyText: <Empty />}}：自定义空内容；
 -  loading={{spinning: this.props.loading,tip: "加载中...",}}：加载loading；
 -  columns：表格列配置：
