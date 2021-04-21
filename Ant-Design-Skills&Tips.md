@@ -73,7 +73,9 @@
 -  locale：{{emptyText: <Empty />}}：自定义空内容；
 -  loading={{spinning: this.props.loading,tip: "加载中...",}}：加载loading；
 -  columns：表格列配置：
-`{`
+
+```
+  {
       `title: 'columnName',`
       `dataIndex: 'columnData',`
       `key: 'column',`
@@ -81,5 +83,6 @@
       `width: 120,`
       `render: text => handleVal(text),// 处理文本`
       `sorter: (a, b) => a.columnData - b.columnData,// 排序`
-`},`
+  },
+```
 
