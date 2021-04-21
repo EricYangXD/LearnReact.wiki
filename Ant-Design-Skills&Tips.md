@@ -76,13 +76,13 @@
 
 ```
   {
-      `title: 'columnName',`
-      `dataIndex: 'columnData',`
-      `key: 'column',`
-      `align: 'right',`
-      `width: 120,`
-      `render: text => handleVal(text),// 处理文本`
-      `sorter: (a, b) => a.columnData - b.columnData,// 排序`
+      title: 'columnName',
+      dataIndex: 'columnData',
+      key: 'column',
+      align: 'right',
+      width: 120,
+      render: text => handleVal(text),// 处理文本
+      sorter: (a, b) => a.columnData - b.columnData,// 排序
   },
 ```
 
