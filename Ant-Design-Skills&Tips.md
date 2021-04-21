@@ -4,14 +4,14 @@
 
 ### 使用
 
-  labelCol: { span: 6 },大小;
-  wrapperCol: { span: 16 };
+-  labelCol: { span: 6 },大小;
+-  wrapperCol: { span: 16 };
 
 ### 校验
 
-  const [form] = Form.useForm();此时会报错：Warning: Instance created by `useForm` is not connected to any Form element. Forget to pass `form` 
-  prop?官方没给出合理的处理方式；
-  <Form> 有form属性，设为上面的{form}， 可以通过form.validateFields().then()去校验整个Form表单的字段；
+-  const [form] = Form.useForm();此时会报错：Warning: Instance created by `useForm` is not connected to any Form element. Forget to pass `form` 
+-  prop?官方没给出合理的处理方式；
+-  <Form> 有form属性，设为上面的{form}， 可以通过form.validateFields().then()去校验整个Form表单的字段；
   scrollToFirstError：长表单校验自动滚动；
   form.getFieldsValue();获取表单各项的值；
   form.setFieldsValue();设置表单区域的值；
