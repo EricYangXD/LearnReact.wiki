@@ -15,7 +15,8 @@
 -  scrollToFirstError：长表单校验自动滚动；
 -  form.getFieldsValue();获取表单各项的值；
 -  form.setFieldsValue();设置表单区域的值；
--  form.resetFields();重置表单的值；// 可能会导致bug，例如：menuItem中有个delete icon，点击该icon弹出modal+form，此时form中显示menuItem的值，关闭modal，再次点击delete icon，modal中的form变成了空。
+-  form.resetFields();重置表单的值；// 可能会导致bug，例如：menuItem中有个delete icon，点击该icon弹出modal+form，此时form中显示menuItem的值，关闭modal，再次点击delete icon，modal中的form变成了空；
+-  onValuesChange：表单数据变化监听事件；
 
 -  <Form.Item> 设置rule进行单项校验：required、max、validateTrigger:['onChange', 'onBlur','onFocus']、validator:customFunc自定义校验方法；
 -  对于customFunc自定义校验方法：能接收到rule、value、callback，通过判断value，然后返回Promise.resolve()/Promise.reject('提示内容')；
@@ -54,28 +55,31 @@
 
 ### 使用
 
--  scroll={{x: 1200,y: 500,scrollToFirstRowOnChange: true,}}：设置表格滚动；
+-  scroll={{x: 1200,y: 500, scrollToFirstRowOnChange: true,}}：设置表格滚动；
 -  pagination：分页：
+-  expandable={{ defaultExpandedRowKeys: ['row1', 'row3'] }}：某行是否默认展开；
+-  dataSource：数据；
+-  columns：列头；
 
 ```js
-  {
-      size: 'small',
-      total: data.total,
-      showQuickJumper: true,
-      defaultCurrent: 1,
-      current: state.pageNow,
-      pageSize: 50,
-      showTotal: total => '每页50条 共${total}条',
-      onChange: page => onPageSizeChange(page),
-  }
+{
+  size: 'small',
+  total: data.total,
+  showQuickJumper: true,
+  defaultCurrent: 1,
+  current: state.pageNow,
+  pageSize: 50,
+  showTotal: total => '每页50条 共${total}条',
+  onChange: page => onPageSizeChange(page),
+}
 ```
 
 -  locale：{{emptyText: <Empty />}}：自定义空内容；
--  loading={{spinning: this.props.loading,tip: "加载中...",}}：加载loading；
+-  loading={{spinning: loading, tip: "加载中...",}}：加载loading；
 -  columns：表格列配置：
 
 ```js
-  {
+{
       title: 'columnName',
       dataIndex: 'columnData',
       key: 'column',
@@ -83,7 +87,7 @@
       width: 120,
       render: text => handleVal(text),// 处理文本
       sorter: (a, b) => a.columnData - b.columnData,// 排序
-  }
+}
 ```
 
 ## Menu组件
@@ -91,17 +95,18 @@
 ### 使用
 
 ```js
-         <Menu
-            onSelect={handleMenuClick} // 选中事件
-            onClick={..} // 点击事件
-            onOpenChange={onOpenChange} // submenu展开事件
-            style={{ width: 255 }} // 宽
-            // defaultOpenKeys={['sub1']} // 默认展开的submenu
-            openKeys={selectedSubMenu} // 当前选中的submenu
-            // defaultSelectedKeys={['key1']} // 默认选中的menuItem
-            selectedKeys={selectedMenuItem} // 当前选中的menuItem
-            mode="inline" // 展示形态
-          >
-            {renderSubMenu(menuList)} // 自定义方法去渲染
-          </Menu>
+<Menu
+  onSelect={handleMenuClick} // 选中事件
+  onClick={..} // 点击事件
+  onOpenChange={onOpenChange} // submenu展开事件
+  style={{ width: 255 }} // 宽
+  // defaultOpenKeys={['sub1']} // 默认展开的submenu
+  openKeys={selectedSubMenu} // 当前选中的submenu
+  // defaultSelectedKeys={['key1']} // 默认选中的menuItem
+  mode="inline" // 展示形态
+  >
+    {renderSubMenu(menuList)} // 自定义方法去渲染
+</Menu>
 ```
+
+## 
