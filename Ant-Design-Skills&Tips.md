@@ -4,18 +4,53 @@
 
 ### 使用
 
--  labelCol: { span: 6 },大小;
+#### Form
+
+-  labelCol: { span: 6, offset: 2 }, 大小;
 -  wrapperCol: { span: 16 };
+-  preserve: boolean 当字段被删除时保留字段值;
+-  initialValues: 设置表单域的值，优先级高于Item，不能被 setState 动态更新，需要用 setFieldsValue 来更新;
+-  validateTrigger: 统一设置字段触发验证的时机-['onChange','onFocus','onBlur'];
+-  onFieldsChange: 字段更新时触发回调事件function(changedFields, allFields);
+-  onFinish: 提交表单且数据验证成功后回调事件;
+-  onValuesChange: 字段值更新时触发回调事件;
+
+#### Form.Item
+
+-  initialValue: 设置子元素默认值，如果与 Form 的 initialValues 冲突则以 Form 为准;
+-  normalize: 组件获取值后进行转换，再放入 Form 中。不支持异步,(value, prevValue, prevValues) => any;
+-  tooltip: 配置提示信息;
+-  colon: 配合 label 属性使用，表示是否显示 label 后面的冒号;
+-  rules: 校验规则;
+
+```js
+{ required: true, message: 'Please input your password!', max:20, validator: customFunc(rule: Rule, value: string, cb: Promise) }
+```
+
+#### Form.List
+
+-  为字段提供数组化管理;
+
+```js
+<Form.List>
+  {fields =>
+    fields.map(field => (
+      <Form.Item {...field}>
+        <Input />
+      </Form.Item>
+    ))
+  }
+</Form.List>
+```
 
 ### 校验
 
--  const [form] = Form.useForm();此时会报错：Warning: Instance created by `useForm` is not connected to any Form element. Forget to pass `form` 
--  prop?官方没给出合理的处理方式；
+-  const [form] = Form.useForm();此时会报错：Warning: Instance created by `useForm` is not connected to any Form element. Forget to pass `form` prop?官方没给出合理的处理方式；
 -  <Form> 有form属性，设为上面的{form}， 可以通过form.validateFields().then()去校验整个Form表单的字段；
 -  scrollToFirstError：长表单校验自动滚动；
 -  form.getFieldsValue();获取表单各项的值；
 -  form.setFieldsValue();设置表单区域的值；
--  form.resetFields();重置表单的值；// 可能会导致bug，例如：menuItem中有个delete icon，点击该icon弹出modal+form，此时form中显示menuItem的值，关闭modal，再次点击delete icon，modal中的form变成了空；
+-  form.resetFields();重置表单的值；// tips:在onOK方法中使用resetFields不当会导致视觉交互问题。
 -  onValuesChange：表单数据变化监听事件；
 
 -  <Form.Item> 设置rule进行单项校验：required、max、validateTrigger:['onChange', 'onBlur','onFocus']、validator:customFunc自定义校验方法；
