@@ -144,4 +144,8 @@
 </Menu>
 ```
 
-## 
+## Input组件
+
+### 使用
+
+-  autoComplete: "off", 可以禁止掉原生input的默认提示行为;
