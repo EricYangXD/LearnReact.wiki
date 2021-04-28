@@ -52,7 +52,7 @@ export default class App extends Vue {
   ];
 
   options: QuillOptionsStatic = {
-    bounds: this.quillDom,
+    // bounds: this.quillDom, // 如果设置这个，则DOM需要通过ref获取，而不能用document.getElementById('editor') as HTMLElement
     // readOnly: true, // 只读，用于展示静态内容，不可编辑
     debug: false,
     // 主题
