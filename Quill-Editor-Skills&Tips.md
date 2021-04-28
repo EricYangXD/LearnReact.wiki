@@ -52,7 +52,7 @@ export default class App extends Vue {
   ];
 
   options: QuillOptionsStatic = {
-    // bounds: this.quillDom, // 如果设置这个，则DOM需要通过ref获取，而不能用document.getElementById('editor') as HTMLElement
+    // bounds: this.quillDom, // 如果设置这个，则DOM需要通过ref获取，而不能用document.getElementById('editor') as HTMLElement，原理：Vue中data/state的init在beforeCreate到created之间，要早于mounted生命周期，而这时候显然拿不到editor这个DOM，如果传给bounds的这个数据不是响应式的，那么后面DOM mounted之后也无法更新，所以也可以在mounted时重新给bounds赋值。否则，Link插入链接功能会失效。
     // readOnly: true, // 只读，用于展示静态内容，不可编辑
     debug: false,
     // 主题
@@ -277,6 +277,22 @@ export default class App extends Vue {
   }
 }
 </style>
+```
+
+- Vue2.x Vue.prototype._init
+
+```js
+  ...
+  vm._self = vm
+  initLifecycle(vm)
+  initEvents(vm)
+  initRender(vm)
+  callHook(vm, 'beforeCreate')
+  initInjections(vm) // resolve injections before data/props
+  initState(vm)
+  initProvide(vm) // resolve provide after data/props
+  callHook(vm, 'created')
+  ...
 ```
 
 - 工具函数
