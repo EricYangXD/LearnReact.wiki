@@ -53,6 +53,7 @@ export default class App extends Vue {
 
   options: QuillOptionsStatic = {
     bounds: this.quillDom,
+    // readOnly: true, // 只读，用于展示静态内容，不可编辑
     debug: false,
     // 主题
     theme: 'snow',
