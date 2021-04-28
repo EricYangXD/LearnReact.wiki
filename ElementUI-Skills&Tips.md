@@ -312,7 +312,7 @@ export default class App extends Vue {
   }
 }
 </style>
-// 使用
+        // 使用
         <am-pagination
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
@@ -327,8 +327,8 @@ export default class App extends Vue {
 
 - @PropSync装饰器与@prop用法类似，二者的区别在于：
 - @PropSync 装饰器接收两个参数：
--- propName: string  表示父组件传递过来的属性名
--- options: Constructor | Constructor[] | PropOptions 与@Prop的第一个参数一致
+- propName: string  表示父组件传递过来的属性名;
+- options: Constructor | Constructor[] | PropOptions 与@Prop的第一个参数一致;
 - @PropSync 会生成一个新的计算属性
 
 
