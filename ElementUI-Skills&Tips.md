@@ -212,6 +212,9 @@
 - before-close	关闭前的回调，会暂停 Dialog 的关闭	function(done)，done 用于关闭 Dialog  可能可以用于解决上面的不销毁组件的坑……
 
 
+## Pagination分页
+
+
 
 
 
