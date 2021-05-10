@@ -2,7 +2,7 @@
 
 ## 借助react-router中的Prompt实现
 
-### 示例 (Demo)[https://github.com/EricYangXD/React-Router-Custom-Prompt]
+### 示例 [Demo](https://github.com/EricYangXD/React-Router-Custom-Prompt)
 
 1. use as a component
 ```js
