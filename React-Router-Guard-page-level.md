@@ -96,3 +96,5 @@ return (<>
 
 ```
 
+3. In addition, you can add some custom functions as needed.
+
