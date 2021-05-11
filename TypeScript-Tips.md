@@ -19,8 +19,18 @@ type SomeRequired<T, K extends keyof T> = Omit<T, K> & Required<Pick<T, K>>;
 
 ## Pick
 
-- ...
+- 从一个复合类型中，取出几个想要的类型的组合，得到一个新类型
 
+```bash
+# eg.
+type Pick<T, K extends keyof T> = {
+  [key in k]: T[key]
+}
+
+# eg. 从TState中拿到name和age属性，组成一个新的类型TSingleState
+interface TSingleState extends Pick<TState, "name" | "age"> {};
+```
+- 解析：在泛型中使用extends并不是用来继承的，而是用来约束类型的。所以这个K extends keyof T，应该是说key被约束在T的key中，不能超出这个范围，否则会报错的。
 
 ## &符号
 
