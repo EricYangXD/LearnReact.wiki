@@ -5,27 +5,33 @@
 - 注意修改file/folder为实际的文件或文件夹名称
 
 - 1.打包
+
 ```bash
 tar -zcvf root.tar.gz *
 ```
+
 ```bash
 tar -zcvf /path/to/file.tar.gz file
 ```
 
 - 2.解压
+
 ```bash
 tar -zxvf /path/to/file.tar.gz /another-path/to
 ```
+
 ```bash
 tar -zxvf root.tar.gz
 ```
 
 - 3.加密打包
+
 ```bash
 tar -czvf - your-file | openssl des3 -salt -k your-password -out /path/to/file.tar.gz
 ```
 
 - 4.解密解压
+
 ```bash
 openssl des3 -d -k your-password -salt -in /path/to/file.tar.gz | tar xzf -
 ```
@@ -62,4 +68,14 @@ rm abc.tgz
 
 # 删除解压后的文件，并删除文件夹
 rm -rf abc
+```
+
+- 6.pbkdf2加密
+
+```bash
+openssl aes-256-cbc -salt -pbkdf2 -in name -out name.aes
+```
+
+```bash
+openssl aes-256-cbc -d -salt -pbkdf2 -in name.aes -out name
 ```
