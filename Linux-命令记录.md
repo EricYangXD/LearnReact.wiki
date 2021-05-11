@@ -29,3 +29,37 @@ tar -czvf - your-file | openssl des3 -salt -k your-password -out /path/to/file.t
 ```bash
 openssl des3 -d -k your-password -salt -in /path/to/file.tar.gz | tar xzf -
 ```
+
+- 5.排除目录中的某些文件，然后进行压缩
+
+```bash
+tar --exclude=目录名/* 或者 文件名 -zcvf 备份文件名.tgz 目录名
+```
+
+- 具体举例：
+
+```bash
+# 创建一个名为 abc 的目录
+mkdir abc
+
+# 进入 abc 这个目录
+cd abc
+
+# 创建两个文件,文件名为1.txt 2.txt
+touch 1.txt 2.txt
+
+# 切换到 abc 的父目录
+cd ..
+
+# 将文件 abc 进行压缩时，排除1.txt，压缩后的文件名为 abc.tar
+tar --exclude=abc/1.txt -zcvf abc.tgz abc
+
+# 解压文件
+tar -zxvf abc.tgz
+
+# 删除压缩文件
+rm abc.tgz
+
+# 删除解压后的文件，并删除文件夹
+rm -rf abc
+```
