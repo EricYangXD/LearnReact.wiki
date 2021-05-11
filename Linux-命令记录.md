@@ -70,12 +70,14 @@ rm abc.tgz
 rm -rf abc
 ```
 
-- 6.pbkdf2加密
+- 6.pbkdf2加密/解密
 
 ```bash
+# 压缩
 openssl aes-256-cbc -salt -pbkdf2 -in name -out name.aes
 ```
 
 ```bash
+# 解压
 openssl aes-256-cbc -d -salt -pbkdf2 -in name.aes -out name
 ```
