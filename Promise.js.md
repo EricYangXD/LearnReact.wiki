@@ -1,6 +1,6 @@
 # 学习一下手写Promise
 
-## 代码如下，复制自掘金
+## 代码如下，复制自掘金[Here](https://juejin.cn/post/6945319439772434469)
 
 ```js
 // MyPromise.js
