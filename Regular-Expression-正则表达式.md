@@ -26,6 +26,6 @@ reg1.test('234ds'); // true
 
 - 可以看到使用new RegExp()创建正则对象时，需要两条反斜线，而直接创建时则不需要转义。
 
-- str.replace(regExp, rule): 其中regExp时正则对象，如果使用new RegExp()创建，则需要注意对特殊字符使用双反斜线。
+- str.replace(regExp, rule): 其中regExp是一个正则对象，如果使用new RegExp()创建regExp，则需要注意对特殊字符使用双反斜线。
 
 
