@@ -199,3 +199,39 @@ bg-image($url)
 - 字体库转base64
 
 [Here](https://transfonter.org/)
+
+## iPhone X+ 机型适配
+
+- [文章](https://segmentfault.com/a/1190000022191869/)
+
+- 最简单的方案即使用Apple官方推出的css函数env()、constant()来适配，对于底部空白的部分可以自行加个view。
+
+```css
+    /*兼容 IOS<11.2*/
+    padding-bottom: calc(108px + constant(safe-area-inset-bottom));
+    /*兼容 IOS>11.2*/
+    padding-bottom: calc(108px + env(safe-area-inset-bottom));
+```
+
+- 配合js判断机型
+
+```js
+import Taro from '@tarojs/taro';
+
+// iphone X
+const IPHONE_X = /iphone x/i;
+// >= iPhone11
+const IPHONE_X_11 = /iphone 1\d/i;
+// 未适配机型-新机型
+const IPHONE_UNKNOWN = /unknown\(iphone\)/i;
+
+// 方法一：使用model判断是否是IPhoneX及其他包含安全区域的机型手机
+export const isIpx = () => {
+  const model = Taro.getSystemInfoSync().model;
+  return (
+    model.search(IPHONE_X) > -1 ||
+    model.search(IPHONE_X_11) > -1 ||
+    model.search(IPHONE_UNKNOWN) > -1
+  );
+};
+```
