@@ -1,9 +1,20 @@
 # 小程序 Taro
 
+|> 小程序的官方开发文档日新月异，要想不踩坑则必须时刻关注官方文档！！！
+
+## 小程序登录流程
+
+- 参考这篇[文章](https://cloud.tencent.com/developer/article/1797514#:~:text=%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F%E5%AE%9E%E7%8E%B0%E7%94%A8%E6%88%B7%E7%99%BB%E5%BD%95%E6%B5%81%E7%A8%8B%201%20%E8%8E%B7%E5%8F%96%E4%B8%B4%E6%97%B6code%202%20%E8%B0%83%E7%94%A8%20auth.code2Session,%E6%8E%A5%E5%8F%A3%EF%BC%8C%E6%8D%A2%E5%8F%96%E7%94%A8%E6%88%B7%20.%20...%203%20%E7%BC%93%E5%AD%98%E8%87%AA%E5%AE%9A%E4%B9%89%E7%99%BB%E5%BD%95%E7%8A%B6%E6%80%81%EF%BC%8C%E8%AF%B7%E6%B1%82%E4%B8%9A%E5%8A%A1%E6%95%B0%E6%8D%AE%E5%B8%A6%E4%B8%8A%E8%87%AA%E5%AE%9A%E4%B9%89%E7%99%BB%E5%BD%95%E7%8A%B6%E6%80%81%204%20%E9%AA%8C%E8%AF%81%E5%B9%B6%E8%BF%94%E5%9B%9E%E4%B8%9A%E5%8A%A1%E6%95%B0%E6%8D%AE) 
+
+- 简单来说就是：1.先wx.login()拿到code，2.把code传给后端，后端拿到code后跟微信服务器通信，获得用户的openid和sessionkey等信息，3.再进行自定义登录流程即可。
+
+- 每个用户的openid是固定。后端跟微信服务器通信时也需要这个小程序的appkey、appsecret等信息，这是固定的不会变化。
+
+
 ## 获取授权
 
 ```js
-Taro.getSetting({
+    Taro.getSetting({
       success(res) {
         if (!res.authSetting['scope.userInfo']) {
           Taro.authorize({
@@ -33,7 +44,6 @@ Taro.getSetting({
       },
     });
 ```
-
 
 ## 获取用户信息
 
@@ -73,7 +83,7 @@ Taro.getSetting({
   palette={palette}
   onImgOK={onImgOK}
   onImgErr={onImgErr}
-  customStyle="position:fixed; top:-9999rpx;"
+  customStyle="position:fixed; left:-9999rpx;"
   />
 
   /**
@@ -161,3 +171,29 @@ Taro.getSetting({
     }
   };
 ```
+
+
+## SCSS/SASS/Less/Stylus/CSS互相转换
+
+[网站](https://codebeautify.org/stylus-to-scss-converter)
+
+- eg.
+```stylus
+bg-image($url)
+  background-image: url($url + '@2x.png')
+  @media (-webkit-min-device-pixel-ratio: 3), (min-device-pixel-ratio: 3)
+    background-image: url($url + '@3x.png')
+```
+
+```scss
+@mixin bg-image($url) {
+  background-image: url($url + '@2x.png');
+  @media (-webkit-min-device-pixel-ratio: 3), (min-device-pixel-ratio: 3) {
+    background-image: url($url + '@3x.png');
+  }
+}
+```
+
+## 字体转换工具
+
+(Here)[https://transfonter.org/]
