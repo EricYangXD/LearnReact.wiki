@@ -11,7 +11,7 @@
 - 每个用户的openid是固定。后端跟微信服务器通信时也需要这个小程序的appkey、appsecret等信息，这是固定的不会变化。
 
 
-## 获取授权
+## 获取用户设置然后获取授权拿到用户信息
 
 ```js
     Taro.getSetting({
@@ -45,7 +45,7 @@
     });
 ```
 
-## 获取用户信息
+## 获取写入图片权限
 
 ```js
     Taro.getSetting({
@@ -235,3 +235,45 @@ export const isIpx = () => {
   );
 };
 ```
+
+## 按需注入
+
+- 降低小程序的启动时间和运行时内存
+```json
+{
+  "lazyCodeLoading": "requiredComponents"
+}
+```
+
+## 全局注册组件
+
+```json
+{
+  usingComponents:{
+    'keyboard':'components/../index',
+  }
+}
+```
+
+## 分享对话、朋友圈
+
+```js
+  useShareAppMessage(() => {
+    return {
+      title: '啦啦啦啦',
+imageUrl:'https://thirdwx.qlogo.cn/mmopen/vi_32/DYAIOgq83eraEeftaBoduGGBHx3noVp5XQ8aYKwWAN74LqWR26mMhD8rTdXbGDxf3LpdYhO0BVtMZhHsg2VIBA/132',
+      path: `/pages/index`,
+    };
+  });
+
+  useShareTimeline(() => {
+    return {
+      title: '啦啦啦啦',
+imageUrl:'https://thirdwx.qlogo.cn/mmopen/vi_32/DYAIOgq83eraEeftaBoduGGBHx3noVp5XQ8aYKwWAN74LqWR26mMhD8rTdXbGDxf3LpdYhO0BVtMZhHsg2VIBA/132',
+    };
+  });
+```
+
+
+
+
