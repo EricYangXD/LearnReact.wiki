@@ -247,7 +247,7 @@ export const isIpx = () => {
 
 ## 全局注册组件
 
-```json
+```js
 {
   usingComponents:{
     'keyboard':'components/../index',
