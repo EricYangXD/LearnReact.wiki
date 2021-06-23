@@ -274,6 +274,55 @@ imageUrl:'https://thirdwx.qlogo.cn/mmopen/vi_32/DYAIOgq83eraEeftaBoduGGBHx3noVp5
   });
 ```
 
+## Taro3.x 版本中接入Painter，实现图片导出功能
 
+目前我在 Taro3.x+React+TypeScript 项目中通过如下方式可以使用，应该有更好的方法，该方法只是应急：
 
+0. 通过submodule把核心模块引入到项目中
+```git
+git submodule add https://github.com/Kujiale-Mobile/PainterCore.git components/drawer
+```
+
+1. 在app.config.ts中全局注册Painter
+```ts
+  usingComponents: {
+    'my-painter': 'components/drawer/painter',
+  }
+```
+
+2. 之后在.tsx文件中直接可以使用
+```ts
+   <my-painter
+      palette={palette}
+      onImgOK={onImgOK}
+      onImgErr={onImgErr}
+      customStyle={painterStyle}
+      use2D
+   />
+```
+
+3. 观察编译后的小程序原生代码长这样：
+```html
+<my-painter is="components/drawer/painter" bind:img-err="eh"  bind:img-ok="eh" id="_n_256" >
+...
+</my-painter>
+```
+而components/drawer/painter里getImageInfo(filePath)函数触发的是imgOK，如下：
+```js
+that.triggerEvent('imgOK', {
+    path: filePath,
+});
+```
+尝试把 "imgOK" 替换为 "img-ok"，可以正常触发回调 "onImgOK"，所以在回调 "onImgOK"里通过e.detail.path获取到生成的canvas图片地址filePath，然后按照正常步骤保存图片即可。
+```ts
+// .tsx中的回调
+const onImgOK = (e) => {
+    console.log('onImgOK', e);
+    setFilePath(e.detail.path);
+};
+```
+
+4. 对于customStyle，一般不需要显示这个canvas，所以设置为：const painterStyle = 'position:fixed; left:-9999rpx;';
+
+5. 剩下的就是把palette写出来。
 
