@@ -5,4 +5,5 @@
 1. 在代码里先console.log($this_variable);
 2. 在控制台找到打印出来的$this_variable，在它上面「点击右键」->「Store as global variable」;
 3. 在控制台会自动输出一个类似「temp1」的内容，然后在控制台输入「copy(temp1)」，然后新建一个文件「Control+C」即可把该对象复制出来。
+4. 该方法支持小程序开发者工具！
 
