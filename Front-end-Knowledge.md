@@ -49,7 +49,13 @@
 2. Content Security Policy (CSP) 
 3. Referrer-Policy
 
+## 针对新版本Chrome>90.x? Samesite策略不能设置，导致开发时页面跳转出现问题
 
+```bash
+open -n /Applications/Google\ Chrome.app/ --args --disable-features=SameSiteByDefaultCookies
+```
+
+完全关闭Chrome，打开命令行运行上述命令。
 
 
 
