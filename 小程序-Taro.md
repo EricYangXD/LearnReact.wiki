@@ -326,3 +326,12 @@ const onImgOK = (e) => {
 
 5. 剩下的就是把palette写出来。
 
+
+## 如何配置项目，避免开发环境appid和生产环境appid管理使用混乱
+
+Taro官方貌似没有配置的教程，所以要么是手动改，要么就可以参考如下方案：
+
+1. 我们知道Taro对环境的配置文件放在config/目录下，因此我们在config下（其他地方也可以）新建一个updateConfig.js文件
+
+2. 
+
