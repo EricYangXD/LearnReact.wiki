@@ -43,3 +43,54 @@ useEffect(() => {
   })(props.searchText);
 }, [props.searchText]);
 ```
+
+## 生命周期
+
+- 虽说已经不太提倡用这玩意了，but还是挺有用的：组件的生命周期，指的是一个 React 组件从挂载，更新，销毁过程中会执行的生命钩子函数。
+
+```js
+class Clock extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {date: new Date()};
+  }
+
+  componentWillMount() {}
+ 
+  componentDidMount() {}
+
+  componentWillUpdate(nextProps, nextState) {}
+    
+  componentWillReceiveProps(nextProps) {}  
+  
+  componentDidUpdate(prevProps, prevState) {}
+
+  shouldComponentUpdate(nextProps, nextState) {}
+
+  componentWillUnmount() {}
+  
+  render() {
+    return (
+      <div>
+        <h1>Hello, world!</h1>
+        <h2>It is {this.state.date.toLocaleTimeString()}.</h2>
+      </div>
+    );
+  }
+}
+```
+- constructor，顾名思义，组件的构造函数。一般会在这里进行 state 的初始化，事件的绑定等等
+
+- componentWillMount，是当组件在进行挂载操作前，执行的函数，一般紧跟着 constructor 函数后执行
+
+- componentDidMount，是当组件挂载在 dom 节点后执行。一般会在这里执行一些异步数据的拉取等动作
+
+- shouldComponentUpdate，返回 false 时，组件将不会进行更新，可用于渲染优化
+
+- componentWillReceiveProps，当组件收到新的 props 时会执行的函数，传入的参数就是 nextProps ，你可以在这里根据新的 props 来执行一些相关的操作，例如某些功能初始化等
+
+- componentWillUpdate，当组件在进行更新之前，会执行的函数
+
+- componentDidUpdate，当组件完成更新时，会执行的函数，传入两个参数是 prevProps 、prevState
+
+- componentWillUnmount，当组件准备销毁时执行。在这里一般可以执行一些回收的工作，例如 clearInterval(this.timer) 这种对定时器的回收操作
