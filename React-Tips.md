@@ -94,3 +94,5 @@ class Clock extends React.Component {
 - componentDidUpdate，当组件完成更新时，会执行的函数，传入两个参数是 prevProps 、prevState
 
 - componentWillUnmount，当组件准备销毁时执行。在这里一般可以执行一些回收的工作，例如 clearInterval(this.timer) 这种对定时器的回收操作
+
+[img](https://upload-images.jianshu.io/upload_images/16775500-8d325f8093591c76.jpg?imageMogr2/auto-orient/strip|imageView2/2/w/740/format/webp)
