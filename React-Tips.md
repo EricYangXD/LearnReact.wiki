@@ -95,7 +95,8 @@ class Clock extends React.Component {
 
 - componentWillUnmount，当组件准备销毁时执行。在这里一般可以执行一些回收的工作，例如 clearInterval(this.timer) 这种对定时器的回收操作
 
-- 各个版本[生命周期图](https://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/)
+- 官方16.3/16.4版本[生命周期图](https://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/)
 
 - 简单易懂版
+
 ![img](https://upload-images.jianshu.io/upload_images/16775500-8d325f8093591c76.jpg?imageMogr2/auto-orient/strip|imageView2/2/w/740/format/webp)
