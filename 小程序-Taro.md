@@ -329,9 +329,63 @@ const onImgOK = (e) => {
 
 ## 如何配置项目，避免开发环境appid和生产环境appid管理使用混乱
 
-Taro官方貌似没有配置的教程，所以要么是手动改，要么就可以参考如下方案：
+Taro官方貌似没有配置的教程，所以要么是手动改，要么也可以参考如下方案：
 
 1. 我们知道Taro对环境的配置文件放在config/目录下，因此我们在config下（其他地方也可以）新建一个updateConfig.js文件
 
-2. 
+2. 利用nodejs的fs模块对文件进行读写。updateConfig.js代码如下：
+
+```js
+
+/**
+ * 根据环境更新../project.config.json中的appid字段
+ * @env NODE_ENV=development 将config/dev.js中的appid配置设置到../project.config.json中
+ * @env NODE_ENV=production 将config/prod.js中的appid配置设置到../project.config.json中
+ */
+
+const fs = require('fs');
+const path = require('path');
+const DEV_CONFIG = require('./dev');
+const PROD_CONFIG = require('./prod');
+
+const { readFileSync, writeFileSync } = fs;
+
+function updateProjectConfig(filePath) {
+  const fileOption = { encoding: 'utf-8' };
+  const fileContent = readFileSync(filePath, fileOption);
+  const config = JSON.parse(fileContent.toString());
+  if (process.env.NODE_ENV === 'production') {
+    config.appid = PROD_CONFIG.appid;
+    console.log(`[PROD] appId = ${config.appid}`);
+  } else {
+    config.appid = DEV_CONFIG.appid;
+    console.log(`[DEV] appId = ${config.appid}`);
+  }
+  const newConfig = JSON.stringify(config, null, 2);
+  writeFileSync(filePath, newConfig, fileOption);
+}
+
+updateProjectConfig(path.join(__dirname, '../project.config.json'));
+
+```
+
+3. 把开发和生产的appid分别配置到config/dev.js和config/prod.js中;
+
+4. 然后再package.json中配置一下启动命令即可。例：
+```json
+"scripts": {
+    "start": "npm run dev:weapp",
+    "build": "npm run build:weapp",
+    "build:weapp": "taro build --type weapp",
+    "dev:weapp": "npm run precond-weapp:dev && npm run build -- --watch",
+    "precond-weapp:dev": "cross-env NODE_ENV=development node ./config/updateProjectConfig.js",
+    "precond-weapp:prod": "cross-env NODE_ENV=production node ./config/updateProjectConfig.js",
+    "build:dev": "npm run precond-weapp:dev && npm run build",
+    "build:prod": "npm run precond-weapp:prod && npm run build"
+},
+```
+- 这样运行npm start即可在开发模式下进行开发，如果要在真机预览，则新建一个有NODE_ENV=production的命令，打包的时候压缩一下体积即可。
+- 对于生产的包，运行npm run build:prod即可得到。
+- --watch开启热更新。
+
 
