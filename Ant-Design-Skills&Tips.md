@@ -149,3 +149,39 @@
 ### 使用
 
 -  autoComplete: "off", 可以禁止掉原生input的默认提示行为;
+
+## Select组件
+
+-  自定义option
+-  支持本地过滤、排序
+
+```js
+          <Select
+            defaultValue={xxx}
+            style={xxx}
+            onChange={handleChange}
+            value={xxx}
+            getPopupContainer={(e) => e.parentElement}
+            showSearch
+            optionFilterProp="children"
+            filterOption={(input, option) =>
+              option?.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
+            }
+            filterSort={(optionA, optionB) =>
+              optionA.children.toLowerCase().localeCompare(optionB.children.toLowerCase())
+            }
+          >
+            <Option key="all" value={xxx}>
+              全部
+            </Option>
+            {xxxx &&
+              _.map(xxxx, (department) => (
+                <Option key={xx.id} value={xx.val}>
+                  {xx.name}
+                </Option>
+              ))}
+            <Option key="unset" value={xxx}>
+              啦啦啦
+            </Option>
+          </Select>
+```
