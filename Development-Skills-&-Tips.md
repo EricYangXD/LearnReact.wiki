@@ -28,7 +28,10 @@ const enUsername = encrypt('username');
 
 ## 代码风格检查&license声明添加
 
-- 使用husky，如下：
+- 利用 git hook
+
+- 使用husky，安装后，可以很方便的在package.json配置git hook 脚本，如下：
+
 1. package.json
 ```json
 {
@@ -43,7 +46,7 @@ const enUsername = encrypt('username');
       "commit-msg": "commitlint -E HUSKY_GIT_PARAMS" // 检查Git commit内容
     }
   },
-  "lint-staged": {
+  "lint-staged": { // 只检查staged状态的代码
     "*.{js,ts,tsx}": [ // 只对js,ts,tsx文件进行校验
       "npm run lint:eslint",
       "npm run lint:license"
@@ -222,4 +225,21 @@ if (data.includes(INJECT_FIX_STRING)) {
 }
 ```
 
+- 原理：
+- 在安装 husky 的时候，husky会根据 package.json里的配置，在.git/hooks 目录生成所有的 hook 脚本（如果你已经自定义了一个hook脚本，husky不会覆盖它）
+
+1. husky 使用了自定义的安装过程：node lib/installer/bin install（在node_modules/husky/package.json里）。执行的时会在项目的.git/hooks 目录生成所有 hook 的脚本
+
+2. 这些脚本除了文件名之外，别的都一摸一样，包括内容：比如Mac上就都长下面这样：
+```bash
+#!/bin/sh
+# husky
+
+# Created by Husky v4.2.5 (https://github.com/typicode/husky#readme)
+#   At: 7/5/2021, 1:31:56 PM
+#   From: /Users/EricYangXD/test/husky-test/node_modules/husky (https://github.com/typicode/husky#readme)
+
+. "$(dirname "$0")/husky.sh"
+```
+3. 最后根据package.json 的配置，执行我们定义相对应的hook脚本。
 
