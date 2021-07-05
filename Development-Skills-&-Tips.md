@@ -30,7 +30,7 @@ const enUsername = encrypt('username');
 
 - 利用 git hook
 
-- 使用husky，安装后，可以很方便的在package.json配置git hook 脚本，如下：
+- 使用husky<5.0，>5.0参考[这里](https://zhuanlan.zhihu.com/p/366786798)。安装后，可以很方便的在package.json配置git hook 脚本，如下：
 
 1. package.json
 ```json
