@@ -46,7 +46,7 @@ const enUsername = encrypt('username');
       "commit-msg": "commitlint -E HUSKY_GIT_PARAMS" // 检查Git commit内容
     }
   },
-  "lint-staged": { // 只检查staged状态的代码
+  "lint-staged": { // 只检查staged状态的代码，lint-staged是个库，需要安装在devDependencies中
     "*.{js,ts,tsx}": [ // 只对js,ts,tsx文件进行校验
       "npm run lint:eslint",
       "npm run lint:license"
