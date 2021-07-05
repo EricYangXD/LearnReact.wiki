@@ -249,6 +249,7 @@ if (data.includes(INJECT_FIX_STRING)) {
 1. 在webpack.base.config.js:
 ```js
 const mockServer = require('./mock_server/index');
+const isMock = process.env.MOCK_ENV === 'mock'; // 配置在package.json的script中
 devServer: {
     ...
     before: app => {
