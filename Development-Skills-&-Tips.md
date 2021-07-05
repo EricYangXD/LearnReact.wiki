@@ -243,3 +243,42 @@ if (data.includes(INJECT_FIX_STRING)) {
 ```
 3. 最后根据package.json 的配置，执行我们定义相对应的hook脚本。
 
+
+## 启动一个本地mock server
+
+1. 在webpack.base.config.js:
+```js
+const mockServer = require('./mock_server/index');
+devServer: {
+    ...
+    before: app => {
+      if (isMock) {
+        mockServer(app);
+      }
+    },
+    ...
+  },
+```
+
+2. mock_server/index.js:
+```js
+const cloud = require('./cloud');
+const mock = require('./mock');
+
+module.exports = app => {
+  app.use('/cloud', cloud);
+  app.use('/mock', mock);
+};
+```
+
+3. mock.js
+```js
+const express = require('express');
+const router = express.Router();
+// mock api url
+router.get('/news/list', (req, res) => {
+  res.json({...});
+});
+...
+module.exports = router;
+```
