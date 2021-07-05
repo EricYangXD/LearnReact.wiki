@@ -25,3 +25,31 @@ export default encrypt;
 // 使用的时候
 const enUsername = encrypt('username');
 ```
+
+## 代码风格检查&license声明添加
+
+- 使用husky，如下：
+1. package.json
+```json
+{
+  "scripts":{
+    "prestart": "node config/fix-sls-offline.js",
+    "lint:eslint": "eslint --ignore-path .gitignore --ignore-pattern 'src/components/xxxx' --ignore-pattern src/assets/**/*.js",
+    "lint:license": "node ./config/license"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged",
+      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
+    }
+  },
+  "lint-staged": {
+    "*.{js,ts,tsx}": [ // 只对js,ts,tsx文件进行校验
+      "npm run lint:eslint",
+      "npm run lint:license"
+    ]
+  }
+}
+
+2.
+```
