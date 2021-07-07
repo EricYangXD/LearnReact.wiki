@@ -124,3 +124,16 @@ class Clock extends React.Component {
 componentDidUpdate 中使用 componentWillUpdate 中读取到的 DOM 元素状态是不安全的，因为这时的值很有可能已经失效了。
 getSnapshotBeforeUpdate 会在最终的 render 之前被调用，也就是说在 getSnapshotBeforeUpdate 中读取到的 DOM 元素状态是可以保证与 componentDidUpdate 中一致的。
 此生命周期返回的任何值都将作为参数传递给componentDidUpdate（）。
+
+
+## React Router
+
+- 路由包括：react-router-dom
+- react-router-dom导出的组件：
+  HashRouter 和 BrowserRouter 根容器
+  Switch 精准匹配
+  Route 路由规则
+  Link 声明式跳转
+  NavLink 声明式跳转 + 样式
+  Redirect 重定向
+  withRouter 高阶组件，将组件变成路由组件
