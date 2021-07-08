@@ -495,3 +495,52 @@ module.exports = {
   -  "vuex-module-decorators"
   -  "vue-router"
   -  "vue"
+
+## webpack plugin
+
+- 写个插件把打包后的文件中的环境配置替换为对应的环境变量
+
+```js
+
+class CustomHtmlPlugin {
+  constructor(options = {}) {
+    this.options = options;
+  }
+
+  apply(compiler) {
+    const replacements = this.options.replacements || {};
+    compiler.hooks.compilation.tap('CustomHtmlPlugin', compilation => {
+
+      compilation.hooks.htmlWebpackPluginAfterHtmlProcessing.tapPromise('CustomHtmlPlugin', (data) => {
+        let html = data.html;
+        return new Promise(resolve => {
+
+          Object.keys(replacements).forEach(key => {
+            // key = key.replace(/\s*/g, '');
+            let value = replacements[key];
+            if(typeof value !== 'string') {
+              value = JSON.stringify(value);
+            }
+            html = html.replace(
+              new RegExp('{{' + key + '}}', 'g'),
+              value
+            )
+          });
+          data.html = html;
+          resolve(data);
+        });
+      });
+    });
+  }
+}
+
+module.exports = CustomHtmlPlugin;
+```
+
+- 使用的时候：
+
+```js
+new CustomHTMLPlugin({
+  replacements: require('./env-configs/index')
+}),
+```
