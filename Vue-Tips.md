@@ -455,7 +455,35 @@ export default class AmPagination extends Vue {
 ## webpack devServer proxy配置
 
 ```js
-
+module.exports = {
+  devServer: {
+    proxy: (() => {
+      if (SERVER_ENV === 'mock') {
+        return {
+          '/api/search': {
+            target: 'http://127.0.0.1:8081', // target表示代理的服务器url
+            pathRewrite: {
+              // pathRewrite表示路径重写，key表示一个正则，value表示别名
+              '^/api': '/api', // 即用 '/api'表示'http://localhost:3000/api'
+            },
+          },
+          ...
+        };
+      }
+      return {
+        '/fileProcess': { // mock 个接口啥的
+          target:
+            'https://www.baidu.com/fileProcess', // target表示代理的服务器url
+          pathRewrite: {
+            // pathRewrite表示路径重写，key表示一个正则，value表示别名
+            '^/fileProcess': '/', // 即用 '/api'表示'http://localhost:3000/api'
+          },
+        },
+        ...
+      };
+    })(),
+  }
+};
 
 ```
 
