@@ -176,5 +176,29 @@ module.exports = {
 
 ### webpackbar
 
+### speed-measure-webpack-plugin
+
 ### moment-locales-webpack-plugin
+
+### @vue/preload-webpack-plugin
+
+### vue-lazy-compile-webpack-plugin
+
+### hard-source-webpack-plugin
+
+### require('webpack-bundle-analyzer').BundleAnalyzerPlugin
+
+### copy-webpack-plugin
+
+### ssh-webpack-plugin
+
+### moment-locales-webpack-plugin
+
+### script-ext-html-webpack-plugin
+
+### offline-plugin
+
+### compression-webpack-plugin
+
+### terser-webpack-plugin
 
