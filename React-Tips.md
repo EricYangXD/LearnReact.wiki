@@ -128,12 +128,13 @@ getSnapshotBeforeUpdate 会在最终的 render 之前被调用，也就是说在
 
 ## React Router
 
-- 路由包括：react-router-dom
-- react-router-dom导出的组件：
-  HashRouter 和 BrowserRouter 根容器
-  Switch 精准匹配
-  Route 路由规则
-  Link 声明式跳转
-  NavLink 声明式跳转 + 样式
-  Redirect 重定向
-  withRouter 高阶组件，将组件变成路由组件
+-  路由包括：react-router-dom
+
+-  react-router-dom导出的组件：
+-  HashRouter 和 BrowserRouter 根容器
+-  Switch 精准匹配
+-  Route 路由规则
+-  Link 声明式跳转
+-  NavLink 声明式跳转 + 样式
+-  Redirect 重定向
+-  withRouter 高阶组件，将组件变成路由组件
