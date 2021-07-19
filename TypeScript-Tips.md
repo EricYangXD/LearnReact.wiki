@@ -78,3 +78,37 @@ type Record<K extends keyof any, T> = {
 type Person6 = Record<'name' | 'age', string>;
 // Person6 === {name: string; age: string}
 ```
+## declare namespace
+- 如果代码中用到了一个TS无法识别的类型/变量或者引入一个第三方模块时，可以新建 同名.d.ts文件，在里面declare module 'xxx'；
+```ts
+// global.d.ts
+declare var n: number;
+declare let s: string;
+declare const o: object;
+declare function f(s: string): number;
+declare enum dir {
+    top,
+    right,
+    bottom,
+    left
+}
+```
+- 或者在global.d.ts中全局声明：
+```ts
+declare namespace MyPlugin {
+    var n:number;
+    var s:string;
+    var f:(s:string)=>number;
+}
+```
+- 修改已存在的全局变量声明
+```ts
+declare global {
+    interface String {
+        hump(input: string): string;
+    }
+}
+// 注意: 修改"全局声明"必须在模块内部, 所以至少要有 export{}字样
+// 不然会报错❌: 全局范围的扩大仅可直接嵌套在外部模块中或环境模块声明中
+export {}
+```
