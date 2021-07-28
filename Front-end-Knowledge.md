@@ -57,7 +57,16 @@ open -n /Applications/Google\ Chrome.app/ --args --disable-features=SameSiteByDe
 
 完全关闭Chrome，打开命令行运行上述命令。
 
+## 删除文件/文件夹
 
+- rimraf 包的作用：以包的形式包装rm -rf命令，用来删除文件和文件夹的，不管文件夹是否为空，都可删除
+
+```js
+const rimraf = require('rimraf');
+rimraf('./test.txt', function (err) { // 删除当前目录下的 test.txt
+  console.log(err);
+});
+```
 
 
 
