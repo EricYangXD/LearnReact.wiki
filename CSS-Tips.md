@@ -4,8 +4,8 @@
 
 ```css
     scrollbar-width: none;
-      &::-webkit-scrollbar {
+    &::-webkit-scrollbar {
         display: none;
         width: 0;
-    }
+    };
 ```
