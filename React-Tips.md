@@ -258,4 +258,4 @@ const onChange = useCallback((id, value) => {
 ## 3 ways to cause an infinite loop in React
 - Updating the state inside the render. 比如：在class的render()函数 或 函数组件的return之外。Fix: 使用useEffect包裹。
 - Infinite loop in useEffect. 比如：更新的state被放到依赖数组里。Fix: 使用setSate(prev=>prev+1),即使用一个函数接收prevState，然后进行更新。
-- Incorrectly set event handlers. 比如：新手常犯错误：onClick事件应该接收一个闭包函数，而不是直接传入结果。
+- Incorrectly set event handlers. 比如：新手常犯错误：onClick事件应该接收一个闭包函数，而不是直接传入函数执行后的结果。
