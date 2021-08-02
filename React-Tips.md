@@ -205,3 +205,51 @@ const Parent = () => {
   )
 }
 ```
+
+- Anonymous functions will always get a new reference on every render. 匿名函数总是会在每次渲染时获得新的引用.
+- This means that onChange property will change every time Parent renders. To prevent that, we need to memoize it with useCallback. 这意味着每次 Parent 渲染时 onChange 属性都会改变。为了防止这种情况，我们需要使用 useCallback 记住它。
+- React does not care whether “props changed” - it will render child components unconditionally just because the parent rendered!React 并不关心“props 是否改变”——它会无条件地渲染子组件，因为父组件渲染了！
+- If you don’t want a component to re-render when its parent renders, wrap it with memo. After that, the component indeed will only re-render when its props change.如果您不希望组件在其父级渲染时重新渲染，请使用 memo 包装它。之后，该组件确实只会在其 props 更改时重新渲染。
+- 有时使用useCallback来对函数做一个缓存，但是由于对state的依赖，导致这个缓存并不生效/效果不及预期，那么需要停止对这个state的依赖，此时可以使用functional state update--函数状态更新？例如：
+```js
+// 失效：items更新会导致所有的list item都重新渲染
+const Parent = () => {
+  ...
+
+  const onChange = useCallback((id, value) => {
+    setItems(items.map((item, index) => {
+      return index !== id ? item : { value: value }
+    }))
+  }, [items])
+
+  return (
+    <div>
+      {items.map((item, index) => (
+        <Item
+          key={index}
+          id={index}
+          value={item.value}
+          onChange={onChange}
+          />
+      )}
+    </div>)
+}
+
+// 有效
+const onChange = useCallback((id, value) => {
+    setItems(prevItems => prevItems.map((item, index) => {
+        return index !== id ? item : { value: value }
+    }))
+}, []) // No dependencies
+
+```
+
+
+## setState()是异步还是同步？
+
+- 1. setState 只在合成事件和钩子函数中是“异步”的，在原生事件和setTimeout 中都是同步的。
+- 2. setState 的“异步”并不是说内部由异步代码实现，其实本身执行的过程和代码都是同步的，只是合成事件和钩子函数的调用顺序在更新之前，导致在合成事件和钩子函数中没法立马拿到更新后的值，形成了所谓的“异步”，当然可以通过第二个参数 setState(partialState, callback) 中的callback拿到更新后的结果。
+- 3. setState 的批量更新优化也是建立在“异步”（合成事件、钩子函数）之上的，在原生事件和setTimeout 中不会批量更新，在“异步”中如果对同一个值进行多次setState，setState的批量更新策略会对其进行覆盖，取最后一次的执行，如果是同时setState多个不同的值，在更新时会对其进行合并批量更新。
+- 4. useEffect hooks中，useState都是异步的。
+
+- 所以严格说是同步的代码, 毕竟都在一个eventloop里, 只不过setstate里的参数/回调被延迟执行到下面代码执行完才执行。
