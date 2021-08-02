@@ -179,3 +179,29 @@ function App() {
 }
 
 ```
+
+## 一种没见过的写法。。。
+```js
+const Parent = () => {
+  const [items, setItems] = useState([
+    { value: '' },
+    { value: '' },
+    { value: '' }
+  ])
+  return (
+    <div>
+      {items.map((item, index) => (
+        <Item
+          key={index}
+          id={index}
+          value={item.value}
+          onChange={(id, value) =>
+            setState(state.map((item, index) => {
+              return index !== id ? item : { value: value }
+          })}
+          />
+      )}
+    </div>
+  )
+}
+```
