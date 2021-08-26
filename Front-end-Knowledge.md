@@ -193,7 +193,8 @@ traverse(ast, {
 ### Canvas绘图的一些坑
 
 1. Canvas绘制高度受浏览器的限制，不能无限绘制，可以通过设置宽高比例进行一定的调整，降低绘制图片的质量。
-
+2. [相关文章1](https://blog.csdn.net/azrael_adam/article/details/53305530)
+3. [相关文章2](https://www.cnblogs.com/shuchong/p/5948542.html)
 
 
 
