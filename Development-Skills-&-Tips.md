@@ -283,3 +283,16 @@ router.get('/news/list', (req, res) => {
 ...
 module.exports = router;
 ```
+
+## 修改Git commit msg
+
+1. 修改最近一次的commit 信息 git commit --amend
+2. git reset --soft HEAD^ 重新提交
+3. git log --oneline -5 查看最近5次commit的简要信息
+4. ```
+比如要修改的commit是倒数第三条，使用下述命令：
+git rebase -i HEAD~3
+退出保存 :wq
+执行 git rebase --continue
+执行 git push -f 推送到服务端。
+```
