@@ -196,5 +196,67 @@ traverse(ast, {
 2. [相关文章1](https://blog.csdn.net/azrael_adam/article/details/53305530)
 3. [相关文章2](https://www.cnblogs.com/shuchong/p/5948542.html)
 
+### 预览PDF文件
+
+#### iframe
+1. url后面拼接 #toolbar=0 可以把打印下载等功能隐藏
+
+#### react-pdf
+```
+const useWindowWidth = () => {
+  const [width, setWidth] = useState(window.innerWidth);
+
+  useEffect(() => {
+    const handleResize = () => setWidth(window.innerWidth);
+
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  return width;
+};
+
+const MyApp = () => {
+  const width = useWindowWidth();
+  const [numPages, setNumPages] = useState(null);
+
+  const onDocumentLoadSuccess = ({ numPages: page }) => {
+    Toast.hide();
+    setNumPages(page);
+  };
+  const onDocumentLoadError = (error) => {
+    Toast.fail('加载失败，请重试', 3);
+  };
+  const onLoading = () => {
+    Toast.loading('努力加载中...');
+  };
+
+  return (
+    <PageWrapper>
+      <Header title="详情" />
+      <PDFWrapper>
+        <Document
+          style={{ width: '100%' }}
+          file={history.location?.state?.pdfurl}
+          onLoadSuccess={onDocumentLoadSuccess}
+          onLoadError={onDocumentLoadError}
+          loading={onLoading}
+        >
+          {Array.from(new Array(numPages), (el, index) => (
+            <Page key={`page_${index + 1}`} pageNumber={index + 1} width={width} />
+          ))}
+        </Document>
+      </PDFWrapper>
+    </PageWrapper>
+  );
+};
+```
+
+#### pdfh5
 
 
+#### PDFObject
+#### pdf.js
