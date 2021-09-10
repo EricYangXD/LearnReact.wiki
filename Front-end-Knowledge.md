@@ -260,3 +260,8 @@ const MyApp = () => {
 
 #### PDFObject
 #### pdf.js
+
+
+### Taro接入友盟
+
+1. [友盟文档](https://developer.umeng.com/docs/147615/detail/147619#h1-u7B2Cu4E09u65B9u6846u67B6u652Fu630114)
