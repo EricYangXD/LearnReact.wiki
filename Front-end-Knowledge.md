@@ -199,7 +199,7 @@ traverse(ast, {
 ### 预览PDF文件
 
 #### iframe
-1. url后面拼接 #toolbar=0 可以把打印下载等功能隐藏
+1. url后面拼接 #page=1&view=FitH,top&toolbar=0 可以把打印下载等功能隐藏
 
 #### react-pdf
 ```
@@ -259,6 +259,8 @@ const MyApp = () => {
 
 
 #### PDFObject
+
+
 #### pdf.js
 
 
