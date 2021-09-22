@@ -201,6 +201,22 @@ traverse(ast, {
 #### iframe
 1. url后面拼接 #page=1&view=FitH,top&toolbar=0 可以把打印下载等功能隐藏
 
+2. 设置response的Header使得Chrome浏览器打开PDF而不自动下载
+```js
+// 其中比较关键的是Content-Disposition是inline而不是attachment，这样提示浏览器来显示文档而不是下载
+response.setContentType("application/pdf");
+response.setHeader("Content-Disposition", "inline;fileName=XXXX.pdf");
+```
+
+3. 已知带有content-disposition头部的pdf文件在Chrome下是无法预览的，一种巧妙的思路是，先用fetch下载下来拿到blob对象，然后再用URL.createObjectURL生成临时URL，然后就可以预览啦，代码如下：
+```js
+// 实际测试貌似依然不可，尤其是针对文件服务器还需要鉴权时
+fetch('xxx.pdf').then(resp => resp.blob()).then(blob => {
+  var url = URL.createObjectURL(blob);
+  document.querySelector('object').data = url;
+});
+```
+
 #### react-pdf
 ```
 const useWindowWidth = () => {
