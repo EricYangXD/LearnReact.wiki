@@ -30,3 +30,7 @@
     white-space: nowrap;
 ```
 
+## Sticky
+
+- 用法：容器要有height，overflow: scroll/auto; position: sticky;
+
