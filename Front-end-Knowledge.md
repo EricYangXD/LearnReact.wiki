@@ -151,6 +151,7 @@ traverse(ast, {
 - 这里有几个重点：
 1. 当我们第一次执行的时候，解释器会将整体代码script放入宏任务队列中，因此事件循环是从第一个宏任务开始的；
 2. 如果在执行微任务的过程中，产生新的微任务添加到微任务队列中，也需要一起清空；微任务队列没清空之前，是不会执行下一个宏任务的。
+
 ### 调用栈 Call Stack
 - 调用栈是解释器（比如浏览器中的 JavaScript 解释器）追踪函数执行流的一种机制。当执行环境中调用了多个函数时，通过这种机制，我们能够追踪到哪个函数正在执行，执行的函数体中又调用了哪个函数。具有LIFO（后进先出，Last in First Out）的结构。调用栈内存放的是代码执行期间的所有执行上下文。
 
@@ -194,15 +195,15 @@ traverse(ast, {
 4. 定时触发器线程：setInterval、setTimeout等待时间结束后，会把执行函数推入任务队列中；
 5. 浏览器事件处理线程：将click、mouse等UI交互事件发生后，将要执行的回调函数放入到事件队列中。
 
-### Canvas绘图的一些坑
+## Canvas绘图的一些坑
 
 1. Canvas绘制高度受浏览器的限制，不能无限绘制，可以通过设置宽高比例进行一定的调整，降低绘制图片的质量。
 2. [相关文章1](https://blog.csdn.net/azrael_adam/article/details/53305530)
 3. [相关文章2](https://www.cnblogs.com/shuchong/p/5948542.html)
 
-### 预览PDF文件
+## 预览PDF文件
 
-#### iframe
+### iframe
 1. url后面拼接 #page=1&view=FitH,top&toolbar=0 可以把打印下载等功能隐藏
 
 2. 设置response的Header使得Chrome浏览器打开PDF而不自动下载
@@ -221,7 +222,7 @@ fetch('xxx.pdf').then(resp => resp.blob()).then(blob => {
 });
 ```
 
-#### react-pdf
+### react-pdf
 ```
 const useWindowWidth = () => {
   const [width, setWidth] = useState(window.innerWidth);
@@ -275,15 +276,15 @@ const MyApp = () => {
 };
 ```
 
-#### pdfh5
+### pdfh5
 
 
-#### PDFObject
+### PDFObject
 
 
-#### pdf.js
+### pdf.js
 
 
-### Taro接入友盟
+## Taro接入友盟
 
 1. [友盟文档](https://developer.umeng.com/docs/147615/detail/147619#h1-u7B2Cu4E09u65B9u6846u67B6u652Fu630114)
