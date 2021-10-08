@@ -259,3 +259,13 @@ const onChange = useCallback((id, value) => {
 - Updating the state inside the render. 比如：在class的render()函数 或 函数组件的return之外。Fix: 使用useEffect包裹。
 - Infinite loop in useEffect. 比如：更新的state被放到依赖数组里。Fix: 使用setSate(prev=>prev+1),即使用一个函数接收prevState，然后进行更新。
 - Incorrectly set event handlers. 比如：新手常犯错误：onClick事件应该接收一个闭包函数，而不是直接传入函数执行后的结果。
+
+## 合成事件
+
+- react中的事件是合成事件，会统一绑定在最外层；为什么是合成事件？--因为用了虚拟DOM。
+
+- Virtual DOM 在内存中是以对象的形式存在的，如果想要在这些对象上添加事件，就会非常简单。
+
+- React 基于 Virtual DOM 实现了一个 SyntheticEvent （合成事件）层，我们所定义的事件处理器会接收到一个 SyntheticEvent 对象的实例，它完全符合 W3C 标准，不会存在任何 IE 标准的兼容性问题。并且与原生的浏览器事件一样拥有同样的接口，同样支持事件的冒泡机制，我们可以使用 stopPropagation() 和 preventDefault() 来中断它。所有事件都自动绑定到最外层上。如果需要访问原生事件对象，可以使用 nativeEvent 属性。
+
+- 例如：对于a标签要取消他的默认跳转行为时，在原生html中：return false；在React中要：e.preventDefault()；
