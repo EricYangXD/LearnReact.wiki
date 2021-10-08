@@ -53,3 +53,18 @@ let style = window.getComputedStyle(elem1, null);
 
 ```
 
+## clear
+
+- clear CSS 属性指定一个元素是否必须移动(清除浮动后)到在它之前的浮动元素下面。clear 属性适用于浮动和非浮动元素。
+
+- 要被清除的相关浮动元素指的是在相同块级格式化上下文中的前置浮动。
+
+- 注意：如果一个元素里只有浮动元素，那它的高度会是0。如果你想要它自适应即包含所有浮动元素，那你需要清除它的子元素。一种方法叫做clearfix，即clear一个不浮动的 ::after 伪元素。
+
+```css
+#container::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+```
