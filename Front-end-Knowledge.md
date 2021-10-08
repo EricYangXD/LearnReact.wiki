@@ -53,6 +53,10 @@
 
 ```bash
 open -n /Applications/Google\ Chrome.app/ --args --disable-features=SameSiteByDefaultCookies
+
+或
+
+open -a "Google Chrome" --args --disable-features=SameSiteByDefaultCookies
 ```
 
 完全关闭Chrome，打开命令行运行上述命令。
