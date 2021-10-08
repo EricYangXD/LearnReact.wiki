@@ -40,7 +40,7 @@
 
 ## getComputedStyle()
 
-- Window.getComputedStyle()方法返回一个对象，该对象在应用活动样式表并解析这些值可能包含的任何基本计算后报告元素的所有CSS属性的值。
+- Window.getComputedStyle(获取计算样式的Element,要匹配的伪元素的字符串)方法返回一个对象，该对象在应用活动样式表并解析这些值可能包含的任何基本计算后报告元素的所有CSS属性的值。
 
 ```css
 let elem1 = document.getElementById("elemId");
