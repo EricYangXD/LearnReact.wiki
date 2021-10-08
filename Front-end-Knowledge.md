@@ -213,6 +213,9 @@ response.setContentType("application/pdf");
 response.setHeader("Content-Disposition", "inline;fileName=XXXX.pdf");
 ```
 
+PS: `response-content-disposition=attachment;fileName=XXXX.pdf`时，会直接下载文件而不会预览。
+PS: 对于AWS ECS中的文件预览，需要做相应配置！[参考](https://docs.aws.amazon.com/zh_cn/AmazonS3/latest/userguide/cors.html)
+
 3. 已知带有content-disposition头部的pdf文件在Chrome下是无法预览的，一种巧妙的思路是，先用fetch下载下来拿到blob对象，然后再用URL.createObjectURL生成临时URL，然后就可以预览啦，代码如下：
 ```js
 // 实际测试貌似依然不可，尤其是针对文件服务器还需要鉴权时
