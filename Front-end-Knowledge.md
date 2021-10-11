@@ -291,3 +291,48 @@ const MyApp = () => {
 ## Taro接入友盟
 
 1. [友盟文档](https://developer.umeng.com/docs/147615/detail/147619#h1-u7B2Cu4E09u65B9u6846u67B6u652Fu630114)
+
+## JSON.stringify()
+
+```js
+// 默认情况下数据是这样的
+var signInfo = [
+  {
+    fieldId: 539,
+    value: undefined,
+  },
+  {
+    fieldId: 539,
+    value: '',
+  },
+  {
+    fieldId: 539,
+    value: null,
+  },
+  {
+    fieldId: 539,
+    value: 'undefined',
+  },
+  {
+    fieldId: 539,
+    value: 'null',
+  },
+  {
+    fieldId: 540,
+    value: Symbol('555'),
+  },
+  {
+    fieldId: 540,
+    value: Symbol.for('555'),
+  },
+  {
+    fieldId: 546,
+    value: function(){console.log(1110);},
+  },
+]
+// 经过JSON.stringify之后的数据,少了value key,导致后端无法读取value值进行报错
+// 具体原因是`undefined`、`任意的函数`以及`symbol值`，出现在`非数组对象`的属性值中时在序列化过程中会被忽略
+console.log(JSON.stringify(signInfo1));
+// [{"fieldId":539},{"fieldId":539,"value":""},{"fieldId":539,"value":null},{"fieldId":539,"value":"undefined"},{"fieldId":539,"value":"null"},{"fieldId":540},{"fieldId":540},{"fieldId":546}]
+
+```
