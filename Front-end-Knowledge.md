@@ -335,4 +335,8 @@ var signInfo = [
 console.log(JSON.stringify(signInfo1));
 // [{"fieldId":539},{"fieldId":539,"value":""},{"fieldId":539,"value":null},{"fieldId":539,"value":"undefined"},{"fieldId":539,"value":"null"},{"fieldId":540},{"fieldId":540},{"fieldId":546}]
 
+// 对于数组
+var arr=[undefined,'undefined',null,'null',function(){console.log(1110);}];
+console.log(JSON.stringify(arr));
+// [null,"undefined",null,"null",null]
 ```
