@@ -70,3 +70,26 @@ let style = window.getComputedStyle(elem1, null);
   clear: both;
 }
 ```
+
+## SCSS/SASS
+
+- SCSS 是 Sass 3 引入新的语法，其语法完全兼容 CSS3，并且继承了 Sass 的强大功能。Sass 和 SCSS 其实是同一种东西，我们平时都称之为 Sass，两者之间不同之处有以下两点：
+
+- 文件扩展名不同，Sass 是以“.sass”后缀为扩展名，而 SCSS 是以“.scss”后缀为扩展名
+
+- 语法书写方式不同，Sass 是以严格的缩进式语法规则来书写，不带大括号({})和分号(;)，而 SCSS 的语法书写和我们的 CSS 语法书写方式非常类似。
+
+```scss
+# index.scss  定义变量并导出
+$primary-color: #f40000;
+
+:export {
+  primaryColor: $primary-color;
+}
+
+# index.js
+import styles from './index.scss';
+// 可以直接引入并使用scss变量
+console.log('styles', styles.primaryColor);
+```
+
