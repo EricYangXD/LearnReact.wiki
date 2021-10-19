@@ -1,5 +1,10 @@
 # 记录一些前端知识
 
+## 好用的开发工具、插件
+
+- Chrome扩展：Access-Control-Allow-Origin自动跨域插件，可以自行配置跨域域名方法等；
+- Log工具：VConsole，用于在移动端、H5进行日志打印，方便调试；
+
 ## Mixed Content
 
 - 混合内容是指 https 页面下有非 https 资源时，浏览器的加载策略。
