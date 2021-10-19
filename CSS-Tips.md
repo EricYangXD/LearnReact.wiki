@@ -93,3 +93,16 @@ import styles from './index.scss';
 console.log('styles', styles.primaryColor);
 ```
 
+## 查看UI轮廓outline
+
+- 这里没有使用 border 的原因是 border 会增加元素的大小但是 outline 不会；
+- 通过这个技巧不仅能帮助我们在开发中迅速了解元素所在的位置，还能帮助我们方便地查看任意网站的布局；
+- 所有浏览器都支持 outline 属性;outline （轮廓）是绘制于元素周围的一条线，位于边框边缘的外围，可起到突出元素的作用;
+- 轮廓线不会占据空间，也不一定是矩形（比如 2D 转换等）。
+
+```css
+html * {
+  outline: 1px solid red;
+}
+
+```
