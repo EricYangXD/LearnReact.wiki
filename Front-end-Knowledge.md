@@ -404,3 +404,5 @@ voiceAnnouncements(`
 `);
 
 ```
+
+## 使用 stringObject.localeCompare(target) 方法实现中文按照拼音顺序排序
