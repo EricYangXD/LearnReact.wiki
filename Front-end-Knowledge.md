@@ -378,3 +378,29 @@ var arr=[undefined,'undefined',null,'null',function(){console.log(1110);}];
 console.log(JSON.stringify(arr));
 // [null,"undefined",null,"null",null]
 ```
+
+## 文字转语音
+
+```js
+//语音播报
+function voiceAnnouncements(str) {
+  // 百度语音合成：或者使用新版地址https://tsn.baidu.com/text2audio
+  var url =
+    'http://tts.baidu.com/text2audio?lan=zh&ie=UTF-8&spd=5&text=' +
+    encodeURI(str);
+  var n = new Audio(url);
+  n.src = url;
+  n.play();
+}
+voiceAnnouncements(`
+秋名山上路人稀，常有车手较高低；
+如今车道依旧在，不见当年老司机。
+司机车技今尚好，前端群里不寂寥；
+向天再借五百年，誓言各行领风骚。
+`);
+// 尝试了一些换女声的方式，但是，都失败了。。。
+voiceAnnouncements(`
+哇，代码写的真棒，你可真秀哇！
+`);
+
+```
