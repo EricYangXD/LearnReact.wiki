@@ -408,3 +408,10 @@ updateProjectConfig(path.join(__dirname, '../project.config.json'));
     //   },
     // });
 // }, []);
+
+
+## Hooks in Taro
+
+- 常用的除了React中的hooks，还有taro封装的：useRouter，useReady，useDidShow，useDidHide，useShareAppMessage等等
+
+- [文档链接](https://taro-docs.jd.com/taro/docs/hooks#usedidshow)
