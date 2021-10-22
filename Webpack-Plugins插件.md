@@ -205,7 +205,9 @@ module.exports = {
 
 ## webpack5
 
-- 提高打包速度
+### 提高打包速度
+
+- 持久化缓存: cache
 
 1. webpack5 内置了关于缓存的插件，可通过以下配置开启。它将 Module、Chunk、ModuleChunk 等信息序列化到磁盘中，二次构建避免重复编译计算，编译速度得到很大提升。
 
