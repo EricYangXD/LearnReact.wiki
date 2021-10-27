@@ -131,6 +131,23 @@ getSnapshotBeforeUpdate 会在最终的 render 之前被调用，也就是说在
 此生命周期返回的任何值都将作为参数传递给componentDidUpdate（）。
 
 
+## React15中的生命周期
+
+1. 阶段一：MOUNTING
+- mountComponent 负责管理生命周期中的 getInitialState、componentWillMount、render 和 componentDidMount。
+- 由于 getDefaultProps 是通过构造函数进行管理的，所以也是整个生命周期中最先开始执行的。而 mountComponent 只能望洋兴叹，无法调用到 getDefaultProps。这就解释了为何 getDefault-Props只执行一次。
+- 在 componentWillMount 中调用 setState 方法，是不会触发 re-render的，而是会进行 state 合并，因此 componentWillMount 中的 this.state 并不是最新的，在 render 中才可以获取更新后的 this.state。
+
+2. 阶段二：RECEIVE_PROPS
+- updateComponent 负责管理生命周期中的 componentWillReceiveProps、shouldComponent-Update、componentWillUpdate、render 和 componentDidUpdate。
+- 在 componentWillReceiveProps 中调用 setState，是不会触发 re-render 的，而是会进行 state 合并。且在 componentWillReceiveProps、shouldComponentUpdate 和 componentWillUpdate 中也还是无法获取到更新后的 this.state，即此时访问的 this.state 仍然是未更新的数据，因此只有在 render 和 componentDidUpdate 中才能获取到更新后的 this.state。
+- 调用 shouldComponentUpdate 判断是否需要进行组件更新，如果存在 componentWillUpdate，则执行。
+- 禁止在 shouldComponentUpdate 和 componentWillUpdate 中调用 setState，这会造成循环调用，直至耗光浏览器内存后崩溃。
+
+3. 阶段三：UNMOUNTING
+- unmountComponent 负责管理生命周期中的 componentWillUnmount。
+- 如果存在 componentWillUnmount，则执行并重置所有相关参数、更新队列以及更新状态，如果此时在 componentWillUnmount 中调用 setState，是不会触发 re-render 的，这是因为所有更新队列和更新状态都被重置为 null，并清除了公共类，完成了组件卸载操作。
+
 ## React Router
 
 -  路由包括：react-router-dom
