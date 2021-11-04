@@ -106,3 +106,48 @@ html * {
 }
 
 ```
+
+## 提高长列表加载性能
+
+- content-visibility属性有三个可选值:
+1. visible: 默认值。对布局和呈现不会产生什么影响。
+2. hidden: 元素跳过其内容的呈现。用户代理功能（例如，在页面中查找，按Tab键顺序导航等）不可访问已跳过的内容，也不能选择或聚焦。类似于对其内容设置了display: none属性。
+3. auto: 对于用户可见区域的元素，浏览器会正常渲染其内容；对于不可见区域的元素，浏览器会暂时跳过其内容的呈现，等到其处于用户可见区域时，浏览器在渲染其内容。
+
+```css
+      .card {
+        position: relative;
+        overflow: hidden;
+        transition-duration: 0.3s;
+        margin-bottom: 10px;
+        width: 200px;
+        height: 100px;
+        background-color: #ffaa00;
+        **content-visibility: auto;**
+        // 添加此行:目的是在一定程度上解决滚动条上下跳动的问题，取一个item的大致高度作为初始高度
+        **contain-intrinsic-size: 312px;**
+      }
+      .card:before {
+        content: '';
+        position: absolute;
+        left: -665px;
+        top: -460px;
+        width: 300px;
+        height: 15px;
+        background-color: rgba(255, 255, 255, 0.5);
+        transform: rotate(-45deg);
+        animation: searchLights 2s ease-in 0s infinite;
+      }
+      @keyframes searchLights {
+        0% {
+        }
+        75% {
+          left: -100px;
+          top: 0;
+        }
+        100% {
+          left: 120px;
+          top: 100px;
+        }
+      }
+```
