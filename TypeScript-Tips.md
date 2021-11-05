@@ -112,3 +112,12 @@ declare global {
 // 不然会报错❌: 全局范围的扩大仅可直接嵌套在外部模块中或环境模块声明中
 export {}
 ```
+
+## 使用泛型时用extends进行类型约束
+
+```ts
+function test<T extends number | string, Y extends number | string>(a: T, b: Y) {
+    console.log(a, b)
+}
+test<number,number>(12,23);
+```
