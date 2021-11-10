@@ -38,9 +38,13 @@ interface TSingleState extends Pick<TState, "name" | "age"> {};
 ```
 - 解析：在泛型中使用extends并不是用来继承的，而是用来约束类型的。所以这个K extends keyof T，应该是说key被约束在T的key中，不能超出这个范围，否则会报错的。
 
-## &符号
+## & 交叉类型 extends
 
-- 。。。
+- 与
+
+## | 联合类型
+
+- 或
 
 
 ## Partial
