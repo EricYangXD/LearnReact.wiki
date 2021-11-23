@@ -14,8 +14,32 @@
 -  onFieldsChange: 字段更新时触发回调事件function(changedFields, allFields);
 -  onFinish: 提交表单且数据验证成功后回调事件;
 -  onValuesChange: 字段值更新时触发回调事件;
+-  form.validateFields(func):手动校验表单内容;
+-  Form.create()(MyFormModal):通过create方法传入form参数，之后在MyFormModal组件里就可以接收form，并使用;
+-  import { WrappedFormUtils } from 'antd/lib/form/Form.d';// interface Props {form: WrappedFormUtils;}
 
 #### Form.Item
+
+-  一种用法：
+```tsx
+      const { getFieldDecorator } = form;
+      // 
+      <Form.Item label="我的理由" className="reason" colon={false}>
+        {getFieldDecorator('**reason**', {
+          rules: [
+            { required: true, message: '理由不能为空' }
+            { max: 500, message: '不超过500个字' },
+          ],
+          initialValue: '',
+        })(
+          <TextAreaWithNum
+            placeholder="不超过500个字"
+            style={{ height: 200, width: 500 }}
+            max={500}
+          />
+        )}
+      </Form.Item>
+```
 
 -  initialValue: 设置子元素默认值，如果与 Form 的 initialValues 冲突则以 Form 为准;
 -  normalize: 组件获取值后进行转换，再放入 Form 中。不支持异步,(value, prevValue, prevValues) => any;
@@ -83,7 +107,17 @@
 
 ## 使用
 
+```tsx
+         showUploadList={{
+            showPreviewIcon: true,
+            showDownloadIcon: true,
+            downloadIcon: 'download',
+            showRemoveIcon: true,
+            removeIcon: 'delete',
+         }}
+```
 -  customRequest={this.upload}：自定义上传方法；upload(option):option包含文件信息：option.file.type、option.file.name...可以进行文件校验；
+-  如何显示下载链接？请使用 fileList 属性设置数组项的 url 属性进行展示控制。如果不给fileList传入url属性，则上传后的fileList列表点击时不会下载文件。
 
 
 ## Table
