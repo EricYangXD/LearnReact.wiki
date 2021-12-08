@@ -159,6 +159,20 @@
 }
 ```
 
+### 采坑注意
+- 在90.x版本Chrome上，固定列滚动时会有bug，导致某列显示不完全。原因是固定列下方的那几个对应的列（占位列）宽度没有设置成功。
+- 解决方法：根据固定列的实现原理，给占位列设置最小宽度可以解决。
+```css
+  .ant-table-thead > tr > th {
+    white-space: nowrap; // 防止IE等浏览器不支持'max-content'属性 导致内容换行
+    border-right: 1px solid #e1e9fe !important;
+  }
+  .ant-table-thead > tr > th:not:first-child {
+    min-width: 100px;
+  }
+```
+
+
 ## Menu组件
 
 ### 使用
