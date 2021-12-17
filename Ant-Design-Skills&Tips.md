@@ -20,7 +20,7 @@
 
 #### Form.Item
 
--  一种用法：
+-  一种用法：3.x版本
 ```tsx
       const { getFieldDecorator } = form;
       // 
@@ -88,6 +88,9 @@
 -  forceRender：强制刷新；
 -  destroyOnClose：关闭的时候销毁组件；
 -  maskClosable={false}：点击蒙层是否关闭；
+-  afterClose={() => form.resetFields()：配合<Form 在一定程度上解决Modal关闭后清空Form内容
+-  Antd 4.x <Modal /> 和 Form 一起配合使用时，设置 destroyOnClose 为 true，并且还需要设置 <Form preserve={false} />,还需要手动设置 form.resetFields() 来重置Form 表单的值。
+-  Antd 3.x 函数组件需要配合forwardRef
 
 
 
