@@ -413,3 +413,10 @@ voiceAnnouncements(`
 ```
 
 ## 使用 stringObject.localeCompare(target) 方法实现中文按照拼音顺序排序
+
+### 把target以本地特定的顺序与 stringObject 进行比较，如果 stringObject 小于 target，则 localeCompare() 返回小于 0 的数。如果 stringObject 大于 target，则该方法返回大于 0 的数。如果两个字符串相等，或根据本地排序规则没有区别，该方法返回 0。
+
+- 例：'HangJinLu'.localeCompare('HanZhongLu')，返回number: -1 
+- 把 < 和 > 运算符应用到字符串时，它们只用字符的 Unicode 编码比较字符串，而不考虑当地的排序规则。以这种方法生成的顺序不一定是正确的！！！
+- 例：'HangJinLu'>'HanZhongLu'; //返回true
+- str.sort (function(a,b){return a.localeCompare(b)}); // 用本地特定排序规则对字符串数组进行排序
