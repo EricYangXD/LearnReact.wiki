@@ -91,6 +91,7 @@
 -  afterClose={() => form.resetFields()：配合<Form 在一定程度上解决Modal关闭后清空Form内容
 -  Antd 4.x <Modal /> 和 Form 一起配合使用时，设置 destroyOnClose 为 true，并且还需要设置 <Form preserve={false} />,还需要手动设置 form.resetFields() 来重置Form 表单的值。
 -  Antd 3.x 函数组件需要配合forwardRef
+-  使用Modal.warn()等方法直接弹窗提示时，可以通过className属性添加自定义css样式，配合styled-components的 createGlobalStyle 创建全局样式文件，可以覆盖html的全局样式，然后在index.tsx中引入，作为component使用即可，和AppRouter放在一层。
 
 
 
@@ -232,3 +233,12 @@
             </Option>
           </Select>
 ```
+
+
+## Upload
+
+### 使用方式
+
+- API有点怪异，使用action的话需要把URL直接写在代码里，而实际应用场景中service都会统一封装，所以不建议使用官方的示例那种用法
+
+- 自定义用法：使用参考[]();
