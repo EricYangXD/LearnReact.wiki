@@ -79,6 +79,23 @@
 
 -  <Form.Item> 设置rule进行单项校验：required、max、validateTrigger:['onChange', 'onBlur','onFocus']、validator:customFunc自定义校验方法；
 -  对于customFunc自定义校验方法：能接收到rule、value、callback，通过判断value，然后返回Promise.resolve()/Promise.reject('提示内容')；
+-  修改Form.Item中的Input的hover样式，重点在validate失败时border的颜色要变红
+```css 
+// 全局 important
+    .ant-form-item-has-error .ant-input,
+    .ant-form-item-has-error .ant-input-affix-wrapper {
+      &:hover {
+        border-color: red !important;
+      }
+    }
+// 在 Input
+    .ant-input-affix-wrapper {
+      &:hover,
+      &:focus {
+        border-color: purple;
+      }
+    }
+```
 
 ## Modal组件
 
@@ -237,3 +254,90 @@
             </Option>
           </Select>
 ```
+
+## Pagination组件
+
+### 用法
+
+- 一般会配合table来用，也不排除跟在list后面的情况
+- 样式修改比较费劲，如下实现完全的样式自定义配置：
+```css
+  .ant-pagination {
+    font-size: 14px;
+    text-align: center;
+    position: relative;
+    color: ${theme.font333};
+    .ant-pagination-total-text {
+      position: absolute;
+      left: 0;
+    }
+    .ant-pagination-prev .ant-pagination-item-link, .ant-pagination-next .ant-pagination-item-link {
+      border-radius: 6px;
+    }
+    .ant-pagination-prev, .ant-pagination-next, .ant-pagination-jump-prev, .ant-pagination-jump-next {
+      display: inline-block;
+      color: #666;
+      text-align: center;
+      vertical-align: middle;
+      list-style: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .ant-pagination-item {
+      border-radius: 6px;
+      display: inline-block;
+      margin-right: 8px;
+      text-align: center;
+      vertical-align: middle;
+      list-style: none;
+      background-color: ${theme.colorWhite};
+      border: 1px solid ${theme.colorD9};
+      border-radius: 6px;
+      outline: 0;
+      cursor: pointer;
+      user-select: none;
+      &.ant-pagination-item-active {
+        a {
+          color: ${theme.colorWhite};
+        }
+        background-color: ${theme.color406};
+      }
+      &:hover:not(.ant-pagination-item-active) {
+        border-color: ${theme.color406};
+        a {
+          color: ${theme.color406};
+        }
+      }
+    }
+    .ant-pagination-options-size-changer {
+      .ant-select-selector {
+        height: 32px;
+        line-height: 32px;
+        .ant-select-selection-item {
+          line-height: 30px;
+        }
+      }
+    }
+    .ant-pagination-options-quick-jumper {
+      input {
+        &:hover,
+        &:focus {
+          border-color: ${theme.color406};
+        }
+      }
+    }
+    .ant-pagination-prev:not(.ant-pagination-disabled) .ant-pagination-item-link,
+    .ant-pagination-next:not(.ant-pagination-disabled) .ant-pagination-item-link {
+      &:hover {
+        border-color: ${theme.color406};
+        color: ${theme.color406};
+      }
+    }
+    .ant-pagination-jump-prev .ant-pagination-item-container .ant-pagination-item-link-icon,
+    .ant-pagination-jump-next .ant-pagination-item-container .ant-pagination-item-link-icon {
+      color: ${theme.color406};
+    }
+  }
+```
+- 
