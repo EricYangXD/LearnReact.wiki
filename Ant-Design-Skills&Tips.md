@@ -107,9 +107,13 @@
 -  阻止冒泡：Option的点击事件e中会抛出，e.stopPropagation();e.preventDefault();return false;三连看情况；
 
 
-## Upload 
+## Upload
 
-## 使用
+### 使用方式
+
+- API有点怪异，使用action的话需要把URL直接写在代码里，而实际应用场景中service都会统一封装，所以不建议使用官方的示例那种用法
+
+- 自定义用法：使用参考[这里](https://github.com/EricYangXD/LearnReact/tree/master/public/wiki/demos/uploadFile);
 
 ```tsx
          showUploadList={{
@@ -233,12 +237,3 @@
             </Option>
           </Select>
 ```
-
-
-## Upload
-
-### 使用方式
-
-- API有点怪异，使用action的话需要把URL直接写在代码里，而实际应用场景中service都会统一封装，所以不建议使用官方的示例那种用法
-
-- 自定义用法：使用参考[]();
