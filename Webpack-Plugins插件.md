@@ -276,7 +276,48 @@ module.exports={
 
 
 
+## 手写简单webpack插件
 
+### 修改打包时的HTML的插件
+
+```js
+// 打包时，把HTML中的config修改为对应环境的json。
+class CustomHtmlPlugin {
+  constructor(options = {}) {
+    this.options = options;
+  }
+
+  apply(compiler) {
+    const replacements = this.options.replacements || {};
+    compiler.hooks.compilation.tap('CustomHtmlPlugin', compilation => {
+
+      compilation.hooks.htmlWebpackPluginAfterHtmlProcessing.tapPromise('CustomHtmlPlugin', (data) => {
+        let html = data.html;
+        return new Promise(resolve => {
+
+          Object.keys(replacements).forEach(key => {
+            // key = key.replace(/\s*/g, '');
+            let value = replacements[key];
+            if(typeof value !== 'string') {
+              value = JSON.stringify(value);
+            }
+            html = html.replace(
+              new RegExp('{{' + key + '}}', 'g'),
+              value
+            )
+          });
+          data.html = html;
+          resolve(data);
+
+        });
+      });
+    });
+  }
+}
+
+module.exports = CustomHtmlPlugin;
+
+```
 
 
 
